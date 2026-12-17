@@ -1,0 +1,147 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply scroll-smooth;
+  }
+  body {
+    margin: 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+}
+
+@layer components {
+  .input-field {
+    @apply w-full px-4 py-3 rounded-xl text-sm transition-all duration-200
+      bg-gray-50 border border-gray-200 text-gray-900 placeholder-gray-400
+      focus:bg-white focus:border-red-500 focus:ring-2 focus:ring-red-500/20 focus:outline-none
+      dark:bg-white/5 dark:border-white/10 dark:text-white dark:placeholder-gray-500
+      dark:focus:bg-white/10 dark:focus:border-red-500 dark:focus:ring-red-500/30;
+  }
+
+  .select-field {
+    @apply w-full px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-200
+      bg-gray-50 border border-gray-200 text-gray-900
+      focus:border-red-500 focus:ring-2 focus:ring-red-500/20 focus:outline-none
+      dark:bg-white/5 dark:border-white/10 dark:text-white;
+  }
+
+  .btn-primary {
+    @apply w-full py-3 px-4 rounded-xl font-semibold text-sm text-white transition-all duration-200 shadow-lg
+      bg-gradient-to-r from-red-600 to-red-500
+      hover:from-red-700 hover:to-red-600 hover:shadow-red-500/25
+      active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:shadow-none;
+  }
+
+  .btn-secondary {
+    @apply px-4 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200
+      border border-gray-200 text-gray-700 bg-white hover:bg-gray-50 hover:border-gray-300
+      dark:border-white/10 dark:text-gray-300 dark:bg-white/5 dark:hover:bg-white/10 dark:hover:border-white/20;
+  }
+
+  .glass-card {
+    @apply bg-white/80 backdrop-blur-xl border border-gray-200/60 rounded-2xl shadow-sm
+      dark:bg-white/[0.03] dark:border-white/[0.08] dark:shadow-none;
+  }
+
+  .page-card {
+    @apply bg-white border border-gray-200 rounded-2xl shadow-sm
+      dark:bg-gray-900/60 dark:border-white/[0.08];
+  }
+
+  .page-bg {
+    @apply bg-slate-50 dark:bg-gray-950;
+  }
+
+  .nav-link {
+    @apply px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200
+      text-gray-600 hover:text-gray-900 hover:bg-gray-100
+      dark:text-gray-400 dark:hover:text-white dark:hover:bg-white/10;
+  }
+
+  .nav-link-active {
+    @apply bg-red-50 text-red-700 font-semibold
+      dark:bg-red-500/15 dark:text-red-400;
+  }
+
+  .badge {
+    @apply inline-block px-2.5 py-0.5 text-xs rounded-full font-semibold capitalize;
+  }
+
+  .section-title {
+    @apply text-2xl font-extrabold text-gray-900 dark:text-white;
+  }
+
+  .section-subtitle {
+    @apply text-sm text-gray-500 dark:text-gray-400;
+  }
+
+  .label-text {
+    @apply block text-xs font-semibold text-gray-600 dark:text-gray-400 uppercase tracking-wider mb-1;
+  }
+
+  .notice-warning {
+    @apply p-3.5 rounded-xl text-xs flex items-start space-x-2.5
+      bg-amber-50 border border-amber-200 text-amber-900
+      dark:bg-amber-500/10 dark:border-amber-500/20 dark:text-amber-300;
+  }
+
+  .notice-info {
+    @apply p-3.5 rounded-xl text-xs flex items-start space-x-2.5
+      bg-blue-50 border border-blue-200 text-blue-900
+      dark:bg-blue-500/10 dark:border-blue-500/20 dark:text-blue-300;
+  }
+
+  .notice-success {
+    @apply p-3 rounded-xl text-sm font-medium
+      bg-emerald-50 text-emerald-800 border border-emerald-200
+      dark:bg-emerald-500/10 dark:text-emerald-400 dark:border-emerald-500/20;
+  }
+
+  .notice-error {
+    @apply p-3 rounded-xl text-sm
+      bg-red-50 text-red-700 border border-red-200
+      dark:bg-red-500/10 dark:text-red-400 dark:border-red-500/20;
+  }
+
+  .table-header {
+    @apply text-xs uppercase font-semibold tracking-wider
+      bg-gray-50 text-gray-600 border-b border-gray-200
+      dark:bg-white/[0.03] dark:text-gray-400 dark:border-white/[0.08];
+  }
+
+  .table-row {
+    @apply transition-colors
+      hover:bg-red-50/30 dark:hover:bg-white/[0.03];
+  }
+
+  .table-cell {
+    @apply px-6 py-4 text-gray-700 dark:text-gray-300;
+  }
+}
+
+/* Smooth theme transition */
+html, body, #root {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Body bg */
+body {
+  @apply bg-slate-50 text-gray-900;
+}
+html.dark body {
+  @apply bg-gray-950 text-gray-100;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { @apply bg-gray-300 dark:bg-gray-700 rounded-full; }
+::-webkit-scrollbar-thumb:hover { @apply bg-gray-400 dark:bg-gray-600; }
